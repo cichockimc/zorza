@@ -70,6 +70,9 @@ button{cursor:pointer;touch-action:manipulation}
 #pwr{width:54px;height:54px;border-radius:50%;background:#b9342a;color:#fff;font-weight:700;border-color:#6d1a14;box-shadow:inset 0 3px #e36a5b,0 3px 0 #6d1a14;padding:0;min-width:0}
 .opt{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
 .opt button{min-height:44px;padding:0 clamp(9px,2.8vw,14px);white-space:nowrap;background:#0000;border:1px solid #b98;color:var(--hi)}
+.opt a{display:flex;align-items:center;min-height:44px;padding:0 clamp(9px,2.8vw,14px);white-space:nowrap;border:1px solid #b98;color:var(--hi);text-decoration:none}
+/* podczas rozruchu miejsce na telefonie zajmuje przycisk Pomiń */
+@media (max-width:430px){.opt:has(#skip:not([hidden])) a{display:none}}
 .opt button[aria-pressed=true]{background:var(--sun);color:#2a1408;border-color:var(--sun)}
 .opt div{display:flex}.opt div button+button{border-left:0}
 @media(max-width:520px){.case{gap:9px;padding:9px}.pan{gap:6px}.mhz{display:none}.kb{min-width:46px;padding:0 5px}}
@@ -85,6 +88,7 @@ button{cursor:pointer;touch-action:manipulation}
   </div>
 </section>
 <div class="opt">
+  <a href="https://lab.cichocki.co.uk/">← Lab</a>
   <div role="group" aria-label="Rok"><button id="y95" aria-pressed="false">1995</button><button id="y96" aria-pressed="true">1996 + modem</button></div>
   <button id="snd" aria-pressed="true">Dźwięk</button>
   <button id="skip" hidden>Pomiń</button>
